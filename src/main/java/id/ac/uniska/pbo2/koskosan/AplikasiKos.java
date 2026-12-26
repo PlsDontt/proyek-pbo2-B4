@@ -4,14 +4,17 @@ package id.ac.uniska.pbo2.koskosan;
 import com.formdev.flatlaf.FlatLightLaf;
 import id.ac.uniska.pbo2.koskosan.controller.KamarController;
 import id.ac.uniska.pbo2.koskosan.controller.PenghuniController;
+import id.ac.uniska.pbo2.koskosan.controller.PembayaranController;
 import id.ac.uniska.pbo2.koskosan.dao.KamarDao;
 import id.ac.uniska.pbo2.koskosan.dao.PenghuniDao;
+import id.ac.uniska.pbo2.koskosan.dao.PembayaranDao;
 import id.ac.uniska.pbo2.koskosan.dao.jdbc.KamarDaoJdbc;
 import id.ac.uniska.pbo2.koskosan.dao.jdbc.PenghuniDaoJdbc;
+import id.ac.uniska.pbo2.koskosan.dao.jdbc.PembayaranDaoJdbc;
+import id.ac.uniska.pbo2.koskosan.service.PembayaranService;
 import id.ac.uniska.pbo2.koskosan.view.JendelaUtama;
 import javax.swing.SwingUtilities;
 
-/** Titik awal aplikasi: merakit model, view, dan controller. */
 public class AplikasiKos {
 
     public static void main(String[] args) {
@@ -20,6 +23,14 @@ public class AplikasiKos {
         SwingUtilities.invokeLater(() -> {
             KamarDao kamarDao = new KamarDaoJdbc();
             PenghuniDao penghuniDao = new PenghuniDaoJdbc();
+            PembayaranDao pembayaranDao = new PembayaranDaoJdbc();
+
+            PembayaranService pembayaranService =
+                    new PembayaranService(
+                            pembayaranDao,
+                            penghuniDao,
+                            kamarDao
+                    );
 
             JendelaUtama jendela = new JendelaUtama();
             jendela.setTitle("Pengelolaan Kos-kosan (MySQL)");
@@ -35,6 +46,14 @@ public class AplikasiKos {
                     penghuniDao,
                     kamarDao,
                     jendela.getPenghuniPanel()
+            );
+
+            new PembayaranController(
+                    pembayaranService,
+                    pembayaranDao,
+                    penghuniDao,
+                    kamarDao,
+                    jendela.getPembayaranPanel()
             );
 
             jendela.setVisible(true);

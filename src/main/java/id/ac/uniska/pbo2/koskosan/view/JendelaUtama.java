@@ -11,12 +11,15 @@ package id.ac.uniska.pbo2.koskosan.view;
 public class JendelaUtama extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JendelaUtama.class.getName());
+        private final PanelPembayaran pembayaranPanel = new PanelPembayaran();
 
     /**
      * Creates new form JendelaUtama
      */
     public JendelaUtama() {
         initComponents();
+
+        jTabbedPane1.addTab("Pembayaran", pembayaranPanel);
 
         setTitle("Pengelolaan Kos-kosan");
         setLocationRelativeTo(null);
@@ -62,6 +65,10 @@ public class JendelaUtama extends javax.swing.JFrame {
 
     public PanelPenghuni getPenghuniPanel() {
         return penghuniPanel;
+    }
+    
+    public PanelPembayaran getPembayaranPanel() {
+        return pembayaranPanel;
     }
 
     /**
