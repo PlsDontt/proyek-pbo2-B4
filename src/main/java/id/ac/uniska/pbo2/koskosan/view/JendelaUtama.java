@@ -11,7 +11,7 @@ package id.ac.uniska.pbo2.koskosan.view;
 public class JendelaUtama extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(JendelaUtama.class.getName());
-        private final PanelPembayaran pembayaranPanel = new PanelPembayaran();
+    private final PanelPembayaran pembayaranPanel = new PanelPembayaran();
 
     /**
      * Creates new form JendelaUtama
@@ -37,11 +37,13 @@ public class JendelaUtama extends javax.swing.JFrame {
         jTabbedPane1 = new javax.swing.JTabbedPane();
         kamarPanel = new id.ac.uniska.pbo2.koskosan.view.PanelKamar();
         penghuniPanel = new id.ac.uniska.pbo2.koskosan.view.PanelPenghuni();
+        laporanPanel = new id.ac.uniska.pbo2.koskosan.view.PanelLaporan();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jTabbedPane1.addTab("Data Kamar", kamarPanel);
         jTabbedPane1.addTab("Data Penghuni", penghuniPanel);
+        jTabbedPane1.addTab("Laporan", laporanPanel);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -66,9 +68,13 @@ public class JendelaUtama extends javax.swing.JFrame {
     public PanelPenghuni getPenghuniPanel() {
         return penghuniPanel;
     }
-    
+
     public PanelPembayaran getPembayaranPanel() {
         return pembayaranPanel;
+    }
+
+    public PanelLaporan getLaporanPanel() {
+        return laporanPanel;
     }
 
     /**
@@ -99,6 +105,7 @@ public class JendelaUtama extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTabbedPane jTabbedPane1;
     private id.ac.uniska.pbo2.koskosan.view.PanelKamar kamarPanel;
+    private id.ac.uniska.pbo2.koskosan.view.PanelLaporan laporanPanel;
     private id.ac.uniska.pbo2.koskosan.view.PanelPenghuni penghuniPanel;
     // End of variables declaration//GEN-END:variables
 }
