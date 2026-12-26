@@ -2,6 +2,9 @@
 package id.ac.uniska.pbo2.koskosan;
 
 import com.formdev.flatlaf.FlatLightLaf;
+import id.ac.uniska.pbo2.koskosan.controller.LaporanController;
+import id.ac.uniska.pbo2.koskosan.dao.LaporanDao;
+import id.ac.uniska.pbo2.koskosan.dao.jdbc.LaporanDaoJdbc;
 import id.ac.uniska.pbo2.koskosan.controller.KamarController;
 import id.ac.uniska.pbo2.koskosan.controller.PenghuniController;
 import id.ac.uniska.pbo2.koskosan.controller.PembayaranController;
@@ -54,6 +57,12 @@ public class AplikasiKos {
                     penghuniDao,
                     kamarDao,
                     jendela.getPembayaranPanel()
+            );
+            
+            LaporanDao laporanDao = new LaporanDaoJdbc();
+            new LaporanController(
+                    laporanDao,
+                    jendela.getLaporanPanel()
             );
 
             jendela.setVisible(true);
