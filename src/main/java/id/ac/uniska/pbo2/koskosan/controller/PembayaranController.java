@@ -8,7 +8,7 @@ package id.ac.uniska.pbo2.koskosan.controller;
  *
  * @author LOQ
  */
-
+import java.time.format.DateTimeParseException;
 import id.ac.uniska.pbo2.koskosan.dao.PembayaranDao;
 import id.ac.uniska.pbo2.koskosan.dao.PenghuniDao;
 import id.ac.uniska.pbo2.koskosan.dao.KamarDao;
@@ -38,8 +38,8 @@ public class PembayaranController {
 
     private final List<Penghuni> daftarPenghuni = new ArrayList<>();
 
-    private final DateTimeFormatter formatBulan =
-            DateTimeFormatter.ofPattern("MM/uuuu")
+    private final DateTimeFormatter formatBulan
+            = DateTimeFormatter.ofPattern("MM/uuuu")
                     .withResolverStyle(ResolverStyle.STRICT);
 
     public PembayaranController(
@@ -140,6 +140,10 @@ public class PembayaranController {
             panel.tampilkanTagihan(pembayaran, kamar);
             panel.tampilkanInfo("Tagihan berhasil diperiksa.");
 
+        } catch (DateTimeParseException ex) {
+            panel.tampilkanKesalahan("Bulan tagihan dan tanggal bayar belum diisi dengan benar. "
+                    + "Isi bulan tagihan dengan format mm/yyyy, contoh 12/2026, "
+                    + "dan tanggal bayar dengan format dd/mm/yyyy, contoh 27/12/2026.");
         } catch (AturanPembayaranException | RuntimeException ex) {
             panel.tampilkanKesalahan(ex.getMessage());
         }
@@ -162,6 +166,10 @@ public class PembayaranController {
 
             muatRiwayat();
 
+        } catch (DateTimeParseException ex) {
+            panel.tampilkanKesalahan("Bulan tagihan dan tanggal bayar belum diisi dengan benar. "
+                    + "Isi bulan tagihan dengan format mm/yyyy, contoh 12/2026, "
+                    + "dan tanggal bayar dengan format dd/mm/yyyy, contoh 27/12/2026.");
         } catch (AturanPembayaranException | RuntimeException ex) {
             panel.tampilkanKesalahan(ex.getMessage());
         }

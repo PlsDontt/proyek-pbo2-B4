@@ -8,15 +8,14 @@ package id.ac.uniska.pbo2.koskosan.view;
  *
  * @author LOQ
  */
-
 import id.ac.uniska.pbo2.koskosan.model.Pembayaran;
 import id.ac.uniska.pbo2.koskosan.model.Kamar;
 import id.ac.uniska.pbo2.koskosan.util.Format;
 import java.util.List;
 import javax.swing.JOptionPane;
-
+import java.time.format.DateTimeParseException;
 public class PanelPembayaran extends javax.swing.JPanel {
-    
+
     private final PembayaranTableModel model = new PembayaranTableModel();
 
     /**
@@ -24,47 +23,48 @@ public class PanelPembayaran extends javax.swing.JPanel {
      */
     public PanelPembayaran() {
         initComponents();
-
+        TanggalBayarField.putClientProperty("JTextField.placeholderText", "contoh 27/12/2026");
+        BulanTagihanField.putClientProperty("JTextField.placeholderText", "contoh 12/2026");
         TablePembayaran.setModel(model);
         TablePembayaran.setSelectionMode(
-            javax.swing.ListSelectionModel.SINGLE_SELECTION
+                javax.swing.ListSelectionModel.SINGLE_SELECTION
         );
     }
-    
+
     public javax.swing.JButton getButtonPeriksa() {
         return ButtonPeriksa;
     }
-    
+
     public javax.swing.JButton getButtonSimpan() {
         return ButtonSimpan;
     }
-    
+
     public javax.swing.JComboBox<String> getComboPenghuni() {
         return ComboPenghuni;
     }
-    
+
     public javax.swing.JComboBox<String> getComboKamar() {
         return ComboKamar;
     }
-    
+
     public javax.swing.JTextField getTanggalBayarField() {
         return TanggalBayarField;
     }
-    
+
     public javax.swing.JTextField getBulanTagihanField() {
         return BulanTagihanField;
     }
-    
+
     public void tampilkanInfo(String pesan) {
         LabelStatus.setText(pesan);
     }
 
     public void tampilkanKesalahan(String pesan) {
         JOptionPane.showMessageDialog(
-            this,
-            pesan,
-            "Kesalahan",
-            JOptionPane.ERROR_MESSAGE
+                this,
+                pesan,
+                "Kesalahan",
+                JOptionPane.ERROR_MESSAGE
         );
     }
 
@@ -75,18 +75,18 @@ public class PanelPembayaran extends javax.swing.JPanel {
 
         model.setData(pembayaran, namaPenghuni, nomorKamar);
     }
-    
+
     public void tampilkanTagihan(Pembayaran pembayaran, Kamar kamar) {
         NilaiTotalTagihan.setText(
-            Format.rupiah(kamar.tarifBulanan())
+                Format.rupiah(kamar.tarifBulanan())
         );
 
         NilaiDenda.setText(
-            Format.rupiah(pembayaran.jumlah() - kamar.tarifBulanan())
+                Format.rupiah(pembayaran.jumlah() - kamar.tarifBulanan())
         );
 
         NilaiJumlahBayar.setText(
-            Format.rupiah(pembayaran.jumlah())
+                Format.rupiah(pembayaran.jumlah())
         );
     }
 
@@ -155,16 +155,17 @@ public class PanelPembayaran extends javax.swing.JPanel {
 
         ComboKamar.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        LabelTanggalBayar.setText("Tanggal Bayar");
+        LabelTanggalBayar.setText("Tanggal Bayar (dd/mm/yyyy)");
 
         TanggalBayarField.addActionListener(this::TanggalBayarFieldActionPerformed);
 
-        LabelBulanTagihan.setText("Bulan Tagihan");
+        LabelBulanTagihan.setText("Bulan Tagihan (mm/yyyy)");
 
-        LabelTotalTagihan.setText("Total Tagihan : ");
+        LabelTotalTagihan.setText("Tarif Sewa : ");
 
         DendaLabel.setText("Denda : ");
 
+        JumlahBayarLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         JumlahBayarLabel.setText("Jumlah Bayar : ");
 
         ButtonPeriksa.setText("Periksa Tagihan");
@@ -172,6 +173,8 @@ public class PanelPembayaran extends javax.swing.JPanel {
         ButtonSimpan.setText("Simpan Pembayaran");
 
         LabelStatus.setText("Status : Menunggu Pembayaran");
+
+        NilaiJumlahBayar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
 
         javax.swing.GroupLayout PanelFormPembayaranLayout = new javax.swing.GroupLayout(PanelFormPembayaran);
         PanelFormPembayaran.setLayout(PanelFormPembayaranLayout);

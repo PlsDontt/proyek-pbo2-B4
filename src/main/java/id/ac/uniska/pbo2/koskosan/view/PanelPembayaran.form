@@ -208,7 +208,7 @@
         </Component>
         <Component class="javax.swing.JLabel" name="LabelTanggalBayar">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Tanggal Bayar"/>
+            <Property name="text" type="java.lang.String" value="Tanggal Bayar (dd/mm/yyyy)"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="TanggalBayarField">
@@ -218,14 +218,14 @@
         </Component>
         <Component class="javax.swing.JLabel" name="LabelBulanTagihan">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Bulan Tagihan"/>
+            <Property name="text" type="java.lang.String" value="Bulan Tagihan (mm/yyyy)"/>
           </Properties>
         </Component>
         <Component class="javax.swing.JTextField" name="BulanTagihanField">
         </Component>
         <Component class="javax.swing.JLabel" name="LabelTotalTagihan">
           <Properties>
-            <Property name="text" type="java.lang.String" value="Total Tagihan : "/>
+            <Property name="text" type="java.lang.String" value="Tarif Sewa : "/>
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="DendaLabel">
@@ -235,6 +235,9 @@
         </Component>
         <Component class="javax.swing.JLabel" name="JumlahBayarLabel">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="12" style="1"/>
+            </Property>
             <Property name="text" type="java.lang.String" value="Jumlah Bayar : "/>
           </Properties>
         </Component>
@@ -258,6 +261,11 @@
         <Component class="javax.swing.JLabel" name="NilaiDenda">
         </Component>
         <Component class="javax.swing.JLabel" name="NilaiJumlahBayar">
+          <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="Segoe UI" size="12" style="1"/>
+            </Property>
+          </Properties>
         </Component>
       </SubComponents>
     </Container>
