@@ -69,7 +69,7 @@ public class PembayaranService {
                     + bulan.format(DateTimeFormatter.ofPattern("MM/yyyy"))
                     + " untuk penghuni ini sudah dibayar. Pilih bulan tagihan yang lain.");
         }
-        boolean terlambat = tanggalBayar.getDayOfMonth() > BATAS_TANGGAL;
+        boolean terlambat = tanggalBayar.isAfter(bulan.atDay(BATAS_TANGGAL));
         int jumlah = kamar.tarifBulanan() + (terlambat ? DENDA : 0);
         StatusPembayaran status = terlambat ? StatusPembayaran.TERLAMBAT : StatusPembayaran.TEPAT_WAKTU;
         return new Pembayaran(0, penghuniId, kamar.id(), bulan, tanggalBayar, jumlah, status);

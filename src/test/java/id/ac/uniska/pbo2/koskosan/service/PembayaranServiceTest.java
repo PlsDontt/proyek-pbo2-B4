@@ -28,14 +28,14 @@ import org.junit.jupiter.api.Test;
  * @author ACER
  */
 class PembayaranServiceTest {
-    
+
     private static final YearMonth NOV = YearMonth.of(2026, 11);
 
     private PembayaranDaoMemori pembayaranDao;
     private PembayaranService service;
     private int penghuniAda;
     private int penghuniTanpaKamar;
-    
+
     @BeforeEach
     void siapkan() {
         KamarDaoMemori kamarDao = new KamarDaoMemori();
@@ -51,7 +51,7 @@ class PembayaranServiceTest {
         Clock jam = Clock.fixed(Instant.parse("2026-12-23T05:00:00Z"), ZoneId.of("Asia/Jakarta"));
         service = new PembayaranService(pembayaranDao, penghuniDao, kamarDao, jam);
     }
-    
+
     @Test
     void bayarSampaiTanggalSepuluhTepatWaktu() throws Exception {
         Pembayaran p = service.bayar(penghuniAda, NOV, LocalDate.of(2026, 11, 10));
@@ -66,7 +66,7 @@ class PembayaranServiceTest {
         assertEquals(810000, p.jumlah());
         assertEquals(StatusPembayaran.TERLAMBAT, p.status());
     }
-    
+
     @Test
     void bulanYangSamaTidakBolehDibayarDuaKali() throws Exception {
         service.bayar(penghuniAda, NOV, LocalDate.of(2026, 11, 5));
@@ -83,7 +83,7 @@ class PembayaranServiceTest {
         assertTrue(e.getMessage().contains("belum menempati kamar"));
         assertTrue(pembayaranDao.terbaru(10).isEmpty());
     }
-    
+
     @Test
     void tanggalBayarSetelahHariIniDitolak() {
         assertThrows(AturanPembayaranException.class,
@@ -95,12 +95,19 @@ class PembayaranServiceTest {
         assertThrows(AturanPembayaranException.class,
                 () -> service.bayar(penghuniAda, YearMonth.of(2026, 9), LocalDate.of(2026, 10, 5)));
     }
-    
+
     @Test
     void periksaTidakMenyimpan() throws Exception {
         Pembayaran p = service.periksa(penghuniAda, NOV, LocalDate.of(2026, 11, 15));
         assertEquals(810000, p.jumlah());
         assertTrue(pembayaranDao.terbaru(10).isEmpty());
     }
-    
+
+    @Test
+    void bayarBulanBerikutnyaTetapTerlambat() throws Exception {
+        Pembayaran p = service.bayar(penghuniAda, NOV, LocalDate.of(2026, 12, 5));
+        assertEquals(810000, p.jumlah());
+        assertEquals(StatusPembayaran.TERLAMBAT, p.status());
+    }
+
 }
