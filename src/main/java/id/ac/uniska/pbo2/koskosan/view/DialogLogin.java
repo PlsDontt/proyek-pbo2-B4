@@ -15,9 +15,39 @@ public class DialogLogin extends javax.swing.JDialog {
     /**
      * Creates new form DialogLogin
      */
-    public DialogLogin(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public DialogLogin() {
         initComponents();
+
+        batalButton.addActionListener(e -> dispose());
+    }
+    
+    public javax.swing.JButton getMasukButton() {
+        return masukButton;
+    }
+
+    public String getUsername() {
+        return usernameField.getText().trim();
+    }
+
+    public char[] getKataSandi() {
+        return katasandiField.getPassword();
+    }
+
+    public void tampilkanPesan(String pesan) {
+        pesanLabel.setText(pesan);
+    }
+
+    public void kosongkanKataSandi() {
+        katasandiField.setText("");
+    }
+
+    public void tampilkanKesalahan(String pesan) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                pesan,
+                "Kesalahan Login",
+                javax.swing.JOptionPane.ERROR_MESSAGE
+        );
     }
 
     /**
@@ -59,8 +89,6 @@ public class DialogLogin extends javax.swing.JDialog {
 
         katasandiLabel.setText("Kata Sandi");
         isiPanel.add(katasandiLabel);
-
-        katasandiField.setText("jPasswordField1");
         isiPanel.add(katasandiField);
         isiPanel.add(pesanLabel);
 
@@ -78,43 +106,6 @@ public class DialogLogin extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the dialog */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                DialogLogin dialog = new DialogLogin(new javax.swing.JFrame(), true);
-                dialog.addWindowListener(new java.awt.event.WindowAdapter() {
-                    @Override
-                    public void windowClosing(java.awt.event.WindowEvent e) {
-                        System.exit(0);
-                    }
-                });
-                dialog.setVisible(true);
-            }
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton batalButton;
