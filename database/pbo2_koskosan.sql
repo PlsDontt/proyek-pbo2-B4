@@ -68,7 +68,17 @@ INSERT INTO penghuni (nama, nomor_hp, asal, tanggal_masuk, kamar_id) VALUES
     ('Dewi Lestari',  '081234567804', 'Banjarbaru',  '2026-10-01', 7),
     ('Rizky Maulana', '081234567805', 'Kandangan',   '2026-10-15', 4);
 
+-- Terlambat jika dibayar setelah tanggal 10 pada bulan tagihan: jumlah = tarif + denda 10000.
+-- Rizky (id 5) sengaja belum punya pembayaran agar dapat dipakai untuk demo bayar dan hapus.
 INSERT INTO pembayaran (penghuni_id, kamar_id, bulan_tagihan, tanggal_bayar, jumlah, status) VALUES
+    (1, 2, '2026-08', '2026-08-05', 500000, 'TEPAT_WAKTU'),
+    (1, 2, '2026-09', '2026-09-14', 510000, 'TERLAMBAT'),
+    (1, 2, '2026-10', '2026-10-08', 500000, 'TEPAT_WAKTU'),
     (1, 2, '2026-11', '2026-11-05', 500000, 'TEPAT_WAKTU'),
     (1, 2, '2026-12', '2026-12-03', 500000, 'TEPAT_WAKTU'),
-    (2, 5, '2026-11', '2026-11-14', 800000, 'TERLAMBAT');
+    (2, 5, '2026-10', '2026-10-09', 800000, 'TEPAT_WAKTU'),
+    (2, 5, '2026-11', '2026-11-14', 810000, 'TERLAMBAT'),
+    (2, 5, '2026-12', '2026-12-10', 800000, 'TEPAT_WAKTU'),
+    (4, 7, '2026-10', '2026-10-06', 800000, 'TEPAT_WAKTU'),
+    (4, 7, '2026-11', '2026-11-20', 810000, 'TERLAMBAT'),
+    (4, 7, '2026-12', '2026-12-12', 810000, 'TERLAMBAT');
