@@ -17,6 +17,7 @@ public class DialogLogin extends javax.swing.JDialog {
      */
     public DialogLogin() {
         initComponents();
+        pesanLabel.setForeground(new java.awt.Color(0xC62828));
 
         batalButton.addActionListener(e -> dispose());
     }
